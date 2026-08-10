@@ -36,7 +36,6 @@ exports.crearSesion = async (req, res) => {
   }
 };
 
-// Este endpoint lo llama Stripe directamente (no tu frontend)
 exports.webhook = (req, res) => {
   const sig = req.headers["stripe-signature"];
   let evento;
