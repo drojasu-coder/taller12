@@ -3,7 +3,6 @@ const Cliente = db.clientes;
 const Op = db.Sequelize.Op;
 
 exports.create = (req, res) => {
-  // Validamos que el nombre no venga vacío
   if (!req.body.nombre) {
     res.status(400).send({
       message: "Content can not be empty!",
@@ -18,7 +17,6 @@ exports.create = (req, res) => {
     correo: req.body.correo,
     telefono: req.body.telefono,
     ingreso: req.body.ingreso,
-    // El operador ? nos permite asignar un valor por defecto si el campo es opcional
     status: req.body.status ? req.body.status : false,
   };
 

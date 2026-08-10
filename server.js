@@ -17,12 +17,20 @@ var corsOptions = {
 
 app.use(cors(corsOptions));
 
-app.use(bodyParser.json());
+// 1) EL WEBHOOK VA PRIMERO, con body crudo (raw), ANTES de bodyParser.json()
+app.post(
+  "/api/pago/webhook",
+  express.raw({ type: "application/json" }),
+  require("./app/controllers/pago.controller.js").webhook,
+);
 
+// 2) AHORA SÍ, bodyParser.json() para el resto de rutas
+app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
 
 const db = require("./app/models");
 db.sequelize.sync();
+
 app.get("/", (req, res) => {
   res.json({
     message: "UMG Web Application",
@@ -31,6 +39,8 @@ app.get("/", (req, res) => {
 });
 
 require("./app/routes/cliente.route")(app);
+require("./app/routes/auth.route")(app);
+require("./app/routes/pago.route")(app); // crear-sesion usa bodyParser.json() normal
 
 const PORT = process.env.PORT || 8081;
 app.listen(PORT, () => {
